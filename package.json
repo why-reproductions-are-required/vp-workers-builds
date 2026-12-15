@@ -1,0 +1,13 @@
+{
+  "name": "vp-workers-builds",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vp check && vp test run && vp build"
+  },
+  "devDependencies": {
+    "vite-plus": "1.10.0",
+    "wrangler": "4.127.1"
+  },
+  "packageManager": "pnpm@12.11.2"
+}
