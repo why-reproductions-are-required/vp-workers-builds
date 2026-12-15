@@ -2,6 +2,20 @@
 
 This repository checks whether a fresh Workers Builds environment can run the global `vp` CLI before it installs any project dependencies.
 
+## Result
+
+On December 15, 2026, Workers Builds ran [`beda081`](https://github.com/why-reproductions-are-required/vp-workers-builds/commit/beda0812621d76b2bab51a0040264e3e004d6ca2) with automatic dependency installation disabled. Before the install, the checkout had no `node_modules` directory. The build log showed the global CLI on `PATH`.
+
+```text
+/opt/buildhome/.local/bin/vp
+vp v1.9.0
+
+Local vite-plus:
+  vite-plus  Not found
+```
+
+`vp install --frozen-lockfile` used pnpm 12.11.2 to install the project's `vite-plus` 1.10.0. The checks, test, production build, and Wrangler dry run all passed. The global version can change as Cloudflare updates its build image.
+
 ## Reproduce on Workers Builds
 
 Connect this repository to a Worker named `vp-workers-builds`. Under [Settings > Build](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#build-settings), use these settings.
